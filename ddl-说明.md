@@ -1,6 +1,7 @@
 create database MyCinema;
 
 create table cinema
+ 
 	(cinema_name	varchar(40) not null,              //影院名
     district	varchar(20) not null,                      //行政区名	
     road	varchar(20) not null,                          //街道
@@ -12,7 +13,8 @@ create table cinema
     room		varchar(10),                               //放映厅
     primary key(cinema_name));
     
-create table movie           
+create table movie   
+         
 	(movie_name		varchar(40) not null,                  //电影名
     show_date		date not null,                        //放映日期
     show_time		time not null,                        //放映时间
@@ -29,6 +31,7 @@ create table movie
 					on delete set null);
                     
 create table userAccount
+ 
 	(user_id		varchar(30) not null,                 //用户id
     user_name		varchar(30) not null,                     //用户真是姓名
     user_password 		varchar(30) not null,                //密码
@@ -37,6 +40,7 @@ create table userAccount
     primary key(user_id));
     
 create table ticket
+ 
 	(ticket_id		varchar(20) not null,                 //电影票编号
 	movie_name		varchar(40) not null,                //电影名
     cinema_name     varchar(40) not null,              //所在电影院
@@ -54,6 +58,7 @@ create table ticket
     );
 
 create table movieShow          //影院与电影放映的关系
+ 
 	(cinema_name 	varchar(40) not null,
     show_date		date not null,
     show_time		time not null,
@@ -66,6 +71,7 @@ create table movieShow          //影院与电影放映的关系
 					on delete cascade);
  
  create table sellTickets          //购票，用户与电影票的关系
+ 
 	(ticket_id		varchar(20) not null,
     movie_name		varchar(40) not null,
     show_date		date not null,
