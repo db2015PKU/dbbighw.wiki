@@ -1,5 +1,5 @@
 # git的使用提要
-- **git clone https://github.com/db2015PKU/dbbighw.git
+- **git clone https://github.com/db2015PKU/dbbighw.git**  
 完成把项目复制到本地。
 - **git pull origin master:master**  
 把远程（origin作为host的代号，clone时默认创建）的master分支拉到本地作为本地的master分支。
