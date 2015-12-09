@@ -3,7 +3,7 @@
 **标有<blank>的表示该域可以为空，字段值本身如果带双引号说明是字符串，否则为布尔值或数字，但建议前端每次都按照自己所需要的类型用函数转一次以防止异常。**
 
 
-## API设计与页面分工划分
+## API设计内容
 
 ### 登陆/注册界面
 - 登录验证 login/ __GET__  
@@ -57,10 +57,10 @@ __Resquest__
 __Respond__
 ```json
 {
-    data:[
+    "data":[
     {"cinema_name":"影院名1"}
     {"cinema_name":"影院名2"}
-    {...}
+    {"..."}
     ]
 }
 ```
@@ -76,7 +76,7 @@ __Resquest__
 __Respond__
 ```json
 {
-    data:[
+    "data":[
     {
         "cinema_name":"影院名1",
         "address":"地址",
@@ -93,7 +93,7 @@ __Respond__
         "businessHoursEnd":"营业终止时间 如12:00"
 
     }
-    {...}
+    {"..."}
     ]
 }
 ```
@@ -109,7 +109,7 @@ __Resquest__
 __Respond__
 ```json
 {
-    data:[
+    "data":[
     {
         "cinema_name":"影院名1",
         "address":"地址",
@@ -127,7 +127,7 @@ __Respond__
         "availableTotal":"余票总量"
 
     }
-    {...}
+    {"..."}
     ]
 }
 ```
@@ -178,7 +178,7 @@ __Respond__
         "businessHoursEnd":"营业终止时间 如12:00",
         "seatsTotal":"座位总量"
     },
-    {...}
+    {"..."}
     ]
 }
 ```
@@ -202,7 +202,7 @@ __Respond__
         "min_price":"最低价格"
         
     },
-    {...}
+    {"..."}
     ]   
 }
 ```
