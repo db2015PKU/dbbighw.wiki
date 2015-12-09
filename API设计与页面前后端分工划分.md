@@ -1,0 +1,230 @@
+## 说明
+每一个API会以url+method的形式给出。然后__Resquest__为发起请求时需要传递给后端的数据，__Respond__为后端对该请求响应的数据。均使用json格式传递。每个数据会给出一个示例。  
+**标有<blank>的表示该域可以为空，字段值本身如果带双引号说明是字符串，否则为布尔值或数字，但建议前端每次都按照自己所需要的类型用函数转一次以防止异常。**
+
+
+## API设计与页面分工划分
+
+### 登陆/注册界面
+- 登录验证 login/ __GET__  
+
+__Resquest__
+```json
+{
+    "user_email":"用户邮箱",
+    "user_password":"用户密码"
+}
+```
+__Respond__
+```json
+{
+    "logined":true,
+    "info":"success 或 password_error 或 no_such_user",
+    "user_permissions":"normal 或 admin 表示用户类别",
+    "user_id":"用户的GUID生成ID"
+}
+```
+
+- 注册 sign/ __GET__  
+
+__Resquest__
+```json
+{
+    "user_email":"用户邮箱",
+    "user_password":"用户密码"
+}
+```
+__Respond__
+```json
+{
+    "signed":true,
+    "info":"success 或 user_email_have_been_used"
+}
+```
+
+### 用户界面
+直接前端用模板渲染写。
+
+### 用户界面中的搜索页面
+- 按关键字搜索电影院 search/cinema/by_str/ __GET__  
+
+__Resquest__
+```json
+{
+    "search_str":"搜索字符串"
+}
+```
+__Respond__
+```json
+{
+    data:[
+    {"cinema_name":"影院名1"}
+    {"cinema_name":"影院名2"}
+    {...}
+    ]
+}
+```
+
+- 按行政区域查找电影院 search/cinema/by_district/ __GET__  
+
+__Resquest__
+```json
+{
+    "district":"行政区名"
+}
+```
+__Respond__
+```json
+{
+    data:[
+    {
+        "cinema_name":"影院名1",
+        "address":"地址",
+        "estimate":1.5,
+        "businessHoursBegin":"营业起始时间 如10:00",
+        "businessHoursEnd":"营业终止时间 如12:00"
+
+    }
+    {
+        "cinema_name":"影院名2",
+        "address":"地址",
+        "estimate":1.5,
+        "businessHoursBegin":"营业起始时间 如10:00",
+        "businessHoursEnd":"营业终止时间 如12:00"
+
+    }
+    {...}
+    ]
+}
+```
+
+- 按电影名查找电影院 search/cinema/by_movie/ __GET__  
+
+__Resquest__
+```json
+{
+    "movie_name":"电影名"
+}
+```
+__Respond__
+```json
+{
+    data:[
+    {
+        "cinema_name":"影院名1",
+        "address":"地址",
+        "estimate":1.5,
+        "businessHoursBegin":"营业起始时间 如10:00",
+        "businessHoursEnd":"营业终止时间 如12:00",
+        "availableTotal":"余票总量"
+    }
+    {
+        "cinema_name":"影院名2",
+        "address":"地址",
+        "estimate":1.5,
+        "businessHoursBegin":"营业起始时间 如10:00",
+        "businessHoursEnd":"营业终止时间 如12:00",
+        "availableTotal":"余票总量"
+
+    }
+    {...}
+    ]
+}
+```
+
+- 找出指定行政区座位数最多的电影院 search/cinema/max_available_seat/by_distinct/ __GET__  
+__Resquest__
+```json
+{
+    "distinct":"行政区名"
+}
+```
+__Respond__
+```json
+{
+    
+        "cinema_name":"影院名",
+        "address":"地址",
+        "businessHoursBegin":"营业起始时间 如10:00",
+        "businessHoursEnd":"营业终止时间 如12:00",
+        "seatsAvailTotal":"剩余座位总量"
+    
+   
+}
+```
+
+- 找出指定行政区空座位数不低于区域内平均空座位数的电影院 search/cinema/greater_avg/by_distinct/ __GET__  
+__Resquest__
+```json
+{
+    "distinct":"行政区名"
+}
+```
+__Respond__
+```json
+{
+    "data":[
+       { 
+        "cinema_name":"影院名1",
+        "address":"地址",
+        "businessHoursBegin":"营业起始时间 如10:00",
+        "businessHoursEnd":"营业终止时间 如12:00",
+        "seatsTotal":"座位总量"
+    },
+    { 
+        "cinema_name":"影院名2",
+        "address":"地址",
+        "businessHoursBegin":"营业起始时间 如10:00",
+        "businessHoursEnd":"营业终止时间 如12:00",
+        "seatsTotal":"座位总量"
+    },
+    {...}
+    ]
+}
+```
+
+- 找出今日所有电影院上映的不同电影，显示每部电影的上座率,影票的最高、最低价格。 search/movie/total/ __GET__  
+__Respond__
+```json
+{
+    "data":[
+       { 
+        "movie_name":"电影名1",
+        "sold_rate":"上座率",
+        "max_price":"最高价格",
+        "min_price":"最低价格"
+        
+    },
+    { 
+        "movie_name":"电影名2",
+        "sold_rate":"上座率",
+        "max_price":"最高价格",
+        "min_price":"最低价格"
+        
+    },
+    {...}
+    ]   
+}
+```
+
+### 电影院主页
+直接前端用模板渲染写。
+
+### 放映厅页面
+- 购票。 ticket/ __GET__  
+__Resquest__
+```json
+{
+    "ticket_id":"电影票编号",
+}
+```
+__Respond__
+```json
+{
+   "info":"success 或 sold 或 ban"
+}
+```
+sold表示已出售，ban表示违反“不允许用户选座后，在座位两侧留下单个的空座，除非这个空座靠边”这个规则。
+
+### 管理界面
+直接使用django生成的管理界面
