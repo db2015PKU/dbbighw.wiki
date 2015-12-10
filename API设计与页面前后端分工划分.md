@@ -38,7 +38,8 @@ __Respond__
 ```json
 {
     "signed":true,
-    "info":"success 或 user_email_have_been_used"
+    "info":"success 或 user_email_have_been_used",
+    "user_id":"用户的GUID生成ID"
 }
 ```
 
@@ -58,8 +59,8 @@ __Respond__
 ```json
 {
     "data":[
-    {"cinema_name":"影院名1"}
-    {"cinema_name":"影院名2"}
+    {"cinema_name":"影院名1"},
+    {"cinema_name":"影院名2"},
     {"..."}
     ]
 }
@@ -84,7 +85,7 @@ __Respond__
         "businessHoursBegin":"营业起始时间 如10:00",
         "businessHoursEnd":"营业终止时间 如12:00"
 
-    }
+    },
     {
         "cinema_name":"影院名2",
         "address":"地址",
@@ -92,7 +93,7 @@ __Respond__
         "businessHoursBegin":"营业起始时间 如10:00",
         "businessHoursEnd":"营业终止时间 如12:00"
 
-    }
+    },
     {"..."}
     ]
 }
@@ -117,7 +118,7 @@ __Respond__
         "businessHoursBegin":"营业起始时间 如10:00",
         "businessHoursEnd":"营业终止时间 如12:00",
         "availableTotal":"余票总量"
-    }
+    },
     {
         "cinema_name":"影院名2",
         "address":"地址",
@@ -126,7 +127,7 @@ __Respond__
         "businessHoursEnd":"营业终止时间 如12:00",
         "availableTotal":"余票总量"
 
-    }
+    },
     {"..."}
     ]
 }
@@ -190,7 +191,7 @@ __Respond__
     "data":[
        { 
         "movie_name":"电影名1",
-        "sold_rate":"上座率",
+        "sold_rate":"上座率,用类似0.5的浮点数表示",
         "max_price":"最高价格",
         "min_price":"最低价格"
         
