@@ -71,16 +71,20 @@ __Respond__
 __Resquest__
 ```json
 {
-    "district":"行政区名"
+    "district_no":"行政区编号,0表示全部，1~16为北京的16个行政区",
+    "method": "排序方法，0为按综合排序（空座位+评分），1为按照空位，即 method为0时按综合排序给出普通搜索的结果，如果method为1  再根据abovemean是0还是1定",
+    "abovemean":"在method为1的情况下，0返回空位最高的，1返回空位高于平均"
 }
 ```
 __Respond__
+method为0时的返回  
 ```json
 {
     "data":[
     {
         "cinema_name":"影院名1",
-        "address":"地址",
+        "road":"所在路（作业要求中地址用路、公交站来表示位置）",
+        "busStation":"所在公交站"，
         "estimate":1.5,
         "businessHoursBegin":"营业起始时间 如10:00",
         "businessHoursEnd":"营业终止时间 如12:00"
@@ -88,11 +92,51 @@ __Respond__
     },
     {
         "cinema_name":"影院名2",
-        "address":"地址",
+        "road":"所在路（作业要求中地址用路、公交站来表示位置）",
+        "busStation":"所在公交站"，
         "estimate":1.5,
         "businessHoursBegin":"营业起始时间 如10:00",
         "businessHoursEnd":"营业终止时间 如12:00"
 
+
+    },
+    {"..."}
+    ]
+}
+```
+method为1，abovemean为0时返回（如果district_no非0，则下面data数组长度为1）  
+```json
+{
+    "data":[
+    {
+    
+        "cinema_name":"影院名",
+        "address":"地址",
+        "businessHoursBegin":"营业起始时间 如10:00",
+        "businessHoursEnd":"营业终止时间 如12:00",
+        "seatsAvailTotal":"剩余座位总量"
+    }
+    
+   
+}
+```
+method为1，abovemean为1时返回
+```json
+{
+    "data":[
+       { 
+        "cinema_name":"影院名1",
+        "address":"地址",
+        "businessHoursBegin":"营业起始时间 如10:00",
+        "businessHoursEnd":"营业终止时间 如12:00",
+        "seatsTotal":"座位总量"
+    },
+    { 
+        "cinema_name":"影院名2",
+        "address":"地址",
+        "businessHoursBegin":"营业起始时间 如10:00",
+        "businessHoursEnd":"营业终止时间 如12:00",
+        "seatsTotal":"座位总量"
     },
     {"..."}
     ]
@@ -133,56 +177,7 @@ __Respond__
 }
 ```
 
-- 找出指定行政区座位数最多的电影院 search/cinema/max_available_seat/by_distinct/ __GET__  
-__Resquest__
-```json
-{
-    "distinct":"行政区名"
-}
-```
-__Respond__
-```json
-{
-    
-        "cinema_name":"影院名",
-        "address":"地址",
-        "businessHoursBegin":"营业起始时间 如10:00",
-        "businessHoursEnd":"营业终止时间 如12:00",
-        "seatsAvailTotal":"剩余座位总量"
-    
-   
-}
-```
 
-- 找出指定行政区空座位数不低于区域内平均空座位数的电影院 search/cinema/greater_avg/by_distinct/ __GET__  
-__Resquest__
-```json
-{
-    "distinct":"行政区名"
-}
-```
-__Respond__
-```json
-{
-    "data":[
-       { 
-        "cinema_name":"影院名1",
-        "address":"地址",
-        "businessHoursBegin":"营业起始时间 如10:00",
-        "businessHoursEnd":"营业终止时间 如12:00",
-        "seatsTotal":"座位总量"
-    },
-    { 
-        "cinema_name":"影院名2",
-        "address":"地址",
-        "businessHoursBegin":"营业起始时间 如10:00",
-        "businessHoursEnd":"营业终止时间 如12:00",
-        "seatsTotal":"座位总量"
-    },
-    {"..."}
-    ]
-}
-```
 
 - 找出今日所有电影院上映的不同电影，显示每部电影的上座率,影票的最高、最低价格。 search/movie/total/ __GET__  
 __Respond__
