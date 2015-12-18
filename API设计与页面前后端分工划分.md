@@ -43,7 +43,26 @@ __Respond__
 ```
 
 ### 用户界面
-直接前端用模板渲染写。
+- 用户基本信息部分直接前端用模板渲染写。
+
+- 用户购票历史记录 user_ticket_history/ __GET__
+__Resquest__
+```json
+{
+    "user_email":"用户邮箱"
+}
+```
+__Respond__
+```json
+{
+    "data":[
+    {"cinema_name":"影院名1","movie_name":"电影名","room_no":"放映厅编号","room_no":"座位编号"},
+    {"cinema_name":"影院名2","movie_name":"电影名","room_no":"放映厅编号","room_no":"座位编号"},
+    {"..."}
+    ]
+}
+```
+
 
 ### 用户界面中的搜索页面
 - 按关键字搜索电影院 search/cinema/by_str/ __GET__  
