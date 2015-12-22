@@ -106,6 +106,7 @@ method为0时的返回
     "data":[
     {
         "cinema_name":"影院名1",
+        "district":"行政区",
         "road":"所在路（作业要求中地址用路、公交站来表示位置）",
         "busStation":"所在公交站"，
         "estimate":1.5,
@@ -115,6 +116,7 @@ method为0时的返回
     },
     {
         "cinema_name":"影院名2",
+        "district":"行政区",
         "road":"所在路（作业要求中地址用路、公交站来表示位置）",
         "busStation":"所在公交站"，
         "estimate":1.5,
@@ -134,7 +136,9 @@ method为1，abovemean为0时返回（如果district_no非0，则下面data数�
     {
     
         "cinema_name":"影院名",
-        "address":"地址",
+        "district":"行政区",
+        "road":"所在路（作业要求中地址用路、公交站来表示位置）",
+        "busStation":"所在公交站"，
         "businessHoursBegin":"营业起始时间 如10:00",
         "businessHoursEnd":"营业终止时间 如12:00",
         "seatsAvailTotal":"剩余座位总量"
@@ -149,14 +153,18 @@ method为1，abovemean为1时返回
     "data":[
        { 
         "cinema_name":"影院名1",
-        "address":"地址",
+        "district":"行政区",
+        "road":"所在路（作业要求中地址用路、公交站来表示位置）",
+        "busStation":"所在公交站"，
         "businessHoursBegin":"营业起始时间 如10:00",
         "businessHoursEnd":"营业终止时间 如12:00",
         "seatsTotal":"座位总量"
     },
     { 
         "cinema_name":"影院名2",
-        "address":"地址",
+        "district":"行政区",
+        "road":"所在路（作业要求中地址用路、公交站来表示位置）",
+        "busStation":"所在公交站"，
         "businessHoursBegin":"营业起始时间 如10:00",
         "businessHoursEnd":"营业终止时间 如12:00",
         "seatsTotal":"座位总量"
@@ -180,7 +188,9 @@ __Respond__
     "data":[
     {
         "cinema_name":"影院名1",
-        "address":"地址",
+        "district":"行政区",
+        "road":"所在路（作业要求中地址用路、公交站来表示位置）",
+        "busStation":"所在公交站"，
         "estimate":1.5,
         "businessHoursBegin":"营业起始时间 如10:00",
         "businessHoursEnd":"营业终止时间 如12:00",
@@ -188,7 +198,9 @@ __Respond__
     },
     {
         "cinema_name":"影院名2",
-        "address":"地址",
+        "district":"行政区",
+        "road":"所在路（作业要求中地址用路、公交站来表示位置）",
+        "busStation":"所在公交站"，
         "estimate":1.5,
         "businessHoursBegin":"营业起始时间 如10:00",
         "businessHoursEnd":"营业终止时间 如12:00",
