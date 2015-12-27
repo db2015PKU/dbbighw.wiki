@@ -239,7 +239,17 @@ __Respond__
 ```
 
 ### 电影院主页
-直接前端用模板渲染写。
+
+- 电影院xml数据 cinema_xml/ __GET__ 
+__Resquest__
+```json
+{
+    "cinema_name":"电影院名称",
+}
+```
+__Respond__
+pdf定义的xml
+
 
 ### 放映厅页面
 - 购票。 ticket/ __GET__  
