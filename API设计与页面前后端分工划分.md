@@ -59,9 +59,8 @@ __Respond__
 ```json
 {
     "data":[
-    {"cinema_name":"影院名1","movie_name":"电影名","room_no":"放映厅编号","room_no":"座位编号"},
-    {"cinema_name":"影院名2","movie_name":"电影名","room_no":"放映厅编号","room_no":"座位编号"},
-    {"..."}
+    {"cinema_name":"影院名1","movie_name":"电影名","room_no":"1","seatx":"2","seaty":"3"},
+    {"cinema_name":"影院名2","movie_name":"电影名","room_no":"4","seatx":"3","seaty":"4"}
     ]
 }
 ```
@@ -315,4 +314,6 @@ __Respond__
 sold表示已出售，ban表示违反“不允许用户选座后，在座位两侧留下单个的空座，除非这个空座靠边”这个规则。
 
 ### 管理界面
-直接使用django生成的管理界面
+直接使用django生成的管理界面  
+账号:admin 密码:123456
+[Django集成已有的数据库和应用](http://blog.csdn.net/kingmari/article/details/7908153)
