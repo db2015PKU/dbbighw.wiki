@@ -48,12 +48,12 @@ __Respond__
 ### 用户界面
 - 用户基本信息部分直接前端用模板渲染写。
 
-- 用户购票历史记录 user_ticket_history/ __GET__
+- 用户购票历史记录 user_ticket_history/ __GET__  
+
 __Resquest__
-```json
-{
-    "user_email":"用户邮箱"
-}
+
+```
+none
 ```
 __Respond__
 ```json
